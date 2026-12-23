@@ -18,19 +18,19 @@
     "prepare": "svelte-kit sync || echo ''"
   },
   "dependencies": {
-    "@intlayer/analytics": "canary",
-    "@intlayer/config": "canary",
-    "@intlayer/core": "canary",
-    "@intlayer/db": "canary",
-    "@intlayer/svelte-i18n": "canary",
+    "@intlayer/analytics": "^10.0.0-canary.0",
+    "@intlayer/config": "^10.0.0-canary.0",
+    "@intlayer/core": "^10.0.0-canary.0",
+    "@intlayer/db": "^10.0.0-canary.0",
+    "@intlayer/svelte-i18n": "^10.0.0-canary.0",
     "dompurify": "3.5.2",
-    "intlayer": "canary",
+    "intlayer": "^10.0.0-canary.0",
     "shiki": "4.8.2",
-    "svelte-intlayer": "canary",
+    "svelte-intlayer": "^10.0.0-canary.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@intlayer/ai": "canary",
+    "@intlayer/ai": "^10.0.0-canary.0",
     "@sveltejs/adapter-auto": "10.0.0",
     "@sveltejs/adapter-node": "6.0.8",
     "@sveltejs/kit": "3.5.3",
@@ -38,12 +38,12 @@
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "^26",
-    "intlayer-editor": "canary",
+    "intlayer-editor": "^10.0.0-canary.0",
     "svelte": "5.63.0",
     "svelte-check": "4.8.1",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
     "vite": "8.4.5",
-    "vite-intlayer": "canary"
+    "vite-intlayer": "^10.0.0-canary.0"
   }
 }
