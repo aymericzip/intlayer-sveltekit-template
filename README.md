@@ -1,38 +1,44 @@
-# sv
+# Intlayer showcase · SvelteKit
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Every Intlayer feature in one SvelteKit 3 page (one card per feature, 19 locales), with
+`svelte-intlayer` and `vite-intlayer`. Port of `examples/vite-svelte-app`.
+Guide: [Intlayer with SvelteKit](https://intlayer.org/doc/environment/sveltekit).
 
-## Creating a project
+- `src/routes/[[locale=locale]]/+page.svelte`: the page. The optional
+  `locale` param serves it at `/` (English) and at `/fr`, `/es`… The matcher
+  of `src/params.ts` only accepts a declared locale.
+- `src/routes/[[locale=locale]]/+page.ts`: `prerender` and `entries`, the 19
+  locale pages are pre-rendered at build time.
+- `src/routes/+layout.ts` and `+layout.svelte`: the locale of the URL prefix,
+  `setupIntlayer`, kept in sync on client navigation.
+- `src/hooks.server.ts`: the Intlayer locale proxy (`/en` → `/`, saved locale
+  or `Accept-Language` for an unprefixed URL) and `<html lang dir>` through
+  `transformPageChunk`.
+- `src/lib/components/layout/ShowcaseHead.svelte`: localized `<head>` in
+  `<svelte:head>` (canonical, hreflang, Open Graph).
+- `src/routes/+error.svelte`: localized 404 and error page, `noindex`.
+- `src/routes/sitemap.xml` and `robots.txt`: pre-rendered server routes.
+- `src/lib/features/compat/`: the compat adapters card, svelte-i18n's `$_` and
+  `$locale` through `@intlayer/svelte-i18n`, which the build detects once
+  installed.
+- `src/env.ts`: `SITE_URL`, the public origin of the absolute URLs, inlined at
+  build time (default `http://localhost:4330`).
 
-If you're seeing this, you've probably already done this step. Congrats!
-
-```sh
-# create a new project in the current directory
-npx sv create
-
-# create a new project in my-app
-npx sv create my-app
+```bash
+bun run dev           # http://localhost:5173
+bun run build         # intlayer build, then vite build (19 pre-rendered pages)
+bun run check:svelte  # svelte-kit sync, then svelte-check
+bun run preview       # Node server (adapter-node) on http://localhost:4330
+bun run start         # behind `intlayer live` on http://localhost:3001
+bun run start:editor  # dev server with the visual editor (http://localhost:8000)
+bun run db:push       # push the Intlayer Database tables
+bun run db:seed       # create the demo blog posts
 ```
 
-## Developing
+The Node server serves the pre-rendered pages as static files, before
+`hooks.server.ts` runs: `/` always answers in English, the locale proxy
+applies to the other URLs (`/nope` → `/fr/nope` for a French visitor).
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+`INTLAYER_CLIENT_ID` and `INTLAYER_CLIENT_SECRET` in `.env` give the visual
+editor, Live Content, analytics and the database their project access key.
+Each card explains what to do without it.

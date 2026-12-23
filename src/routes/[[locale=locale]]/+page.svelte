@@ -1,63 +1,42 @@
 <script lang="ts">
-	import Counter from './Counter.svelte';
-	import welcome from '$lib/images/svelte-welcome.webp';
-	import welcomeFallback from '$lib/images/svelte-welcome.png';
-	import { useIntlayer } from 'svelte-intlayer';
+import { useIntlayer } from 'svelte-intlayer';
+import { MarkdownProvider } from 'svelte-intlayer/markdown';
+import Header from '#lib/components/layout/Header.svelte';
+import Hero from '#lib/components/layout/Hero.svelte';
+import ShowcaseHead from '#lib/components/layout/ShowcaseHead.svelte';
+import TableOfContents from '#lib/components/layout/TableOfContents.svelte';
+import { renderMarkdown, rootComponents } from '#lib/components/markdown/renderMarkdown.ts';
+import FeatureCard from '#lib/components/ui/FeatureCard.svelte';
+import { featureCards } from '#lib/features/featureCards.ts';
 
-	const homeContent = useIntlayer('home');
+const cardIds = featureCards.map(({ id }) => id);
+const showcase = useIntlayer('showcase');
 </script>
 
-<svelte:head>
-	<title>{$homeContent.meta.title.value}</title>
-	<meta name="description" content={$homeContent.meta.description.value} />
-</svelte:head>
+<ShowcaseHead />
 
-<section>
-	<h1>
-		<span class="welcome">
-			<picture>
-				<source srcset={welcome} type="image/webp" />
-				<img src={welcomeFallback} alt={$homeContent.hero.imageAlt.value} />
-			</picture>
-		</span>
-
-		<svelte:component this={$homeContent.hero.kicker}/><br /><svelte:component this={$homeContent.hero.highlight}/>
-	</h1>
-
-	<h2>
-		{$homeContent.instructions.prefix.value}{' '}
-		<strong>{$homeContent.instructions.filePath.value}</strong>
-	</h2>
-
-	<Counter />
-</section>
-
-<style>
-	section {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		flex: 0.6;
-	}
-
-	h1 {
-		width: 100%;
-	}
-
-	.welcome {
-		display: block;
-		position: relative;
-		width: 100%;
-		height: 0;
-		padding: 0 0 calc(100% * 495 / 2048) 0;
-	}
-
-	.welcome img {
-		position: absolute;
-		width: 100%;
-		height: 100%;
-		top: 0;
-		display: block;
-	}
-</style>
+<MarkdownProvider components={rootComponents} {renderMarkdown}>
+  <div class="min-h-screen">
+    <Header />
+    <div class="mx-auto max-w-7xl border-border min-[80rem]:border-x">
+      <Hero featureCount={featureCards.length} />
+      <div class="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+        <aside class="hidden border-e border-border lg:block">
+          <div class="sticky top-14 p-4"><TableOfContents {cardIds} /></div>
+        </aside>
+        <main class="min-w-0">
+          {#each featureCards as { Demo, ...featureCard }, index (featureCard.id)}
+            <FeatureCard
+              index={index + 1}
+              total={featureCards.length}
+              {...featureCard}><Demo /></FeatureCard
+            >
+          {/each}
+        </main>
+      </div>
+      <footer class="px-6 py-8 font-mono text-xs text-neutral sm:px-10">
+        {$showcase.footer}
+      </footer>
+    </div>
+  </div>
+</MarkdownProvider>

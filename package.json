@@ -1,33 +1,49 @@
 {
   "name": "intlayer-svelte-kit",
-  "private": true,
   "version": "0.0.1",
+  "private": true,
   "type": "module",
-  "scripts": {
-    "dev": "vite dev",
-    "build": "tsc && vite build",
-    "start:editor": "npx intlayer-editor start --with 'vite dev'",
-    "preview": "vite preview",
-    "prepare": "svelte-kit sync || echo ''",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+  "imports": {
+    "#lib/*": "./src/lib/*"
   },
-  "devDependencies": {
-    "@fontsource/fira-mono": "^5.2.7",
-    "@neoconfetti/svelte": "^2.2.2",
-    "@sveltejs/adapter-auto": "^7.0.1",
-    "@sveltejs/kit": "^2.69.1",
-    "@sveltejs/vite-plugin-svelte": "^7.1.2",
-    "svelte": "^5.56.4",
-    "svelte-check": "^4.7.1",
-    "typescript": "^6.0.3",
-    "vite": "^8.1.3",
-    "vite-intlayer": "latest"
+  "scripts": {
+    "build": "intlayer build && vite build",
+    "check:svelte": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "dev": "vite dev",
+    "preview": "PORT=4330 node build",
+    "start": "intlayer live 3001:4330 --with 'PORT=4330 node build'",
+    "start:editor": "intlayer-editor start -e development --with 'vite dev'",
+    "db:push": "bun db/push.ts",
+    "db:seed": "bun db/seed.ts",
+    "prepare": "svelte-kit sync || echo ''"
   },
   "dependencies": {
-    "@types/node": "^26.1.0",
-    "intlayer": "latest",
-    "intlayer-editor": "latest",
-    "svelte-intlayer": "latest"
+    "@intlayer/analytics": "canary",
+    "@intlayer/config": "canary",
+    "@intlayer/core": "canary",
+    "@intlayer/db": "canary",
+    "@intlayer/svelte-i18n": "canary",
+    "dompurify": "3.5.2",
+    "intlayer": "canary",
+    "shiki": "4.8.2",
+    "svelte-intlayer": "canary",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@intlayer/ai": "canary",
+    "@sveltejs/adapter-auto": "10.0.0",
+    "@sveltejs/adapter-node": "6.0.8",
+    "@sveltejs/kit": "3.5.3",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "^26",
+    "intlayer-editor": "canary",
+    "svelte": "5.63.0",
+    "svelte-check": "4.8.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vite-intlayer": "canary"
   }
 }
