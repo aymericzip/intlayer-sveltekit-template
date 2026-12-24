@@ -1,44 +1,43 @@
-# Intlayer showcase · SvelteKit
+# SvelteKit + Intlayer template
 
-Every Intlayer feature in one SvelteKit 3 page (one card per feature, 19 locales), with
-`svelte-intlayer` and `vite-intlayer`. Port of `examples/vite-svelte-app`.
-Guide: [Intlayer with SvelteKit](https://intlayer.org/doc/environment/sveltekit).
+A SvelteKit app ready to translate: 19 languages, one URL per language, and a live demo of each Intlayer feature with its code next to it.
 
-- `src/routes/[[locale=locale]]/+page.svelte`: the page. The optional
-  `locale` param serves it at `/` (English) and at `/fr`, `/es`… The matcher
-  of `src/params.ts` only accepts a declared locale.
-- `src/routes/[[locale=locale]]/+page.ts`: `prerender` and `entries`, the 19
-  locale pages are pre-rendered at build time.
-- `src/routes/+layout.ts` and `+layout.svelte`: the locale of the URL prefix,
-  `setupIntlayer`, kept in sync on client navigation.
-- `src/hooks.server.ts`: the Intlayer locale proxy (`/en` → `/`, saved locale
-  or `Accept-Language` for an unprefixed URL) and `<html lang dir>` through
-  `transformPageChunk`.
-- `src/lib/components/layout/ShowcaseHead.svelte`: localized `<head>` in
-  `<svelte:head>` (canonical, hreflang, Open Graph).
-- `src/routes/+error.svelte`: localized 404 and error page, `noindex`.
-- `src/routes/sitemap.xml` and `robots.txt`: pre-rendered server routes.
-- `src/lib/features/compat/`: the compat adapters card, svelte-i18n's `$_` and
-  `$locale` through `@intlayer/svelte-i18n`, which the build detects once
-  installed.
-- `src/env.ts`: `SITE_URL`, the public origin of the absolute URLs, inlined at
-  build time (default `http://localhost:4330`).
+[Live demo](https://sveltekit.intlayer.org) · [Setup guide](https://intlayer.org/doc/environment/sveltekit) · [Intlayer on GitHub](https://github.com/aymericzip/intlayer)
 
-```bash
-bun run dev           # http://localhost:5173
-bun run build         # intlayer build, then vite build (19 pre-rendered pages)
-bun run check:svelte  # svelte-kit sync, then svelte-check
-bun run preview       # Node server (adapter-node) on http://localhost:4330
-bun run start         # behind `intlayer live` on http://localhost:3001
-bun run start:editor  # dev server with the visual editor (http://localhost:8000)
-bun run db:push       # push the Intlayer Database tables
-bun run db:seed       # create the demo blog posts
+## Get started
+
+```sh
+git clone https://github.com/aymericzip/intlayer-sveltekit-template.git my-app
+cd my-app
+npm install
+npm run dev
 ```
 
-The Node server serves the pre-rendered pages as static files, before
-`hooks.server.ts` runs: `/` always answers in English, the locale proxy
-applies to the other URLs (`/nope` → `/fr/nope` for a French visitor).
+Open <http://localhost:5173>.
 
-`INTLAYER_CLIENT_ID` and `INTLAYER_CLIENT_SECRET` in `.env` give the visual
-editor, Live Content, analytics and the database their project access key.
-Each card explains what to do without it.
+## Make it yours
+
+| To                       | Do this                                                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Change a text            | Edit [`src/lib/components/showcase.content.ts`](./src/lib/components/showcase.content.ts), or any other `*.content` file |
+| Add or remove a language | Edit `locales` in [`intlayer.config.ts`](./intlayer.config.ts)                                                           |
+| Translate missing texts  | `npx intlayer fill` ([AI provider setup](https://intlayer.org/doc/concept/cli/fill))                                     |
+| Edit texts in the page   | `npm run start:editor`, then open <http://localhost:8000>                                                                |
+
+The database, live content and analytics demos need an access key from [Intlayer Studio](https://studio.intlayer.org), set in `INTLAYER_CLIENT_ID` and `INTLAYER_CLIENT_SECRET`.
+
+## Why Intlayer
+
+- Each component keeps its texts in a file beside it, and TypeScript flags a missing or misspelled key.
+- The build leaves out the texts your app never reads, so pages stay light.
+- Missing translations are filled by the AI provider you choose, with your own key.
+- Teammates can edit texts directly in the page with the free visual editor.
+
+[Read more about Intlayer](https://intlayer.org/doc/why)
+
+## Going further
+
+- [Step-by-step guide](https://intlayer.org/doc/environment/sveltekit)
+- [Everything a content file can do](https://intlayer.org/doc/concept/content)
+- [Configuration options](https://intlayer.org/doc/concept/configuration)
+- [Discord](https://discord.gg/7uxamYVeCk) for questions, [GitHub issues](https://github.com/aymericzip/intlayer/issues) for bugs
