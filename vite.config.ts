@@ -21,7 +21,9 @@ export default defineConfig({
       // Node server: serves the pre-rendered pages as static files and
       // renders the rest (404 pages, `/api/studio-status`) on request. Vercel
       // runs its own adapter
-      adapter: process.env.VERCEL ? adapterAuto() : adapterNode(),
+      adapter: process.env.VERCEL
+        ? adapterAuto()
+        : adapterNode({ precompress: false }),
       prerender: {
         // The HTML card renders a sample `<a href="#plan-pro">`: its target
         // is part of the sample text, not of the page
