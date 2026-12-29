@@ -19,31 +19,31 @@
     "prepare": "svelte-kit sync || echo ''"
   },
   "dependencies": {
-    "@intlayer/analytics": "canary",
-    "@intlayer/config": "canary",
-    "@intlayer/core": "canary",
-    "@intlayer/db": "canary",
-    "@intlayer/svelte-i18n": "canary",
+    "@intlayer/analytics": "latest",
+    "@intlayer/config": "latest",
+    "@intlayer/core": "latest",
+    "@intlayer/db": "latest",
+    "@intlayer/svelte-i18n": "latest",
     "dompurify": "3.5.2",
-    "intlayer": "canary",
+    "intlayer": "latest",
     "shiki": "4.8.2",
-    "svelte-intlayer": "canary",
+    "svelte-intlayer": "latest",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@intlayer/ai": "canary",
+    "@intlayer/ai": "latest",
     "@sveltejs/adapter-node": "6.0.8",
     "@sveltejs/kit": "3.5.3",
     "@sveltejs/ts-content-mapper": "^0.2.2",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "^26",
-    "intlayer-editor": "canary",
+    "intlayer-editor": "latest",
     "svelte": "5.63.0",
     "svelte-check": "4.8.1",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
     "vite": "8.4.5",
-    "vite-intlayer": "canary"
+    "vite-intlayer": "latest"
   }
 }
