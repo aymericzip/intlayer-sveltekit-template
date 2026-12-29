@@ -49,3 +49,6 @@ lerna-debug.log*
 *.sw?
 .svelte-kit
 build
+
+# Static export, see scripts/exportStaticSite.mjs
+dist-static

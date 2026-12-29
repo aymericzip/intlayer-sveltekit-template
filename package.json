@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build": "intlayer build && vite build",
+    "build:static": "npm run build && node scripts/exportStaticSite.mjs --copy build/client --copy build/prerendered -- node build",
     "check:svelte": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "dev": "vite dev",
     "preview": "PORT=4330 node build",
